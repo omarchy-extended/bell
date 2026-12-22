@@ -1,0 +1,38 @@
+{
+  "title": "Bell",
+  "icon": "󰂚",
+  "order": 30,
+  "description": "The notification history on the bar.",
+  "switch": {
+    "checked": "omarchy plugin list --json | jq -e '.[] | select(.id == \"omext.bell\") | .enabled' >/dev/null",
+    "toggle": "if omarchy plugin list --json | jq -e '.[] | select(.id == \"omext.bell\") | .enabled' >/dev/null; then omarchy plugin disable omext.bell >/dev/null; else omarchy plugin enable omext.bell >/dev/null; fi"
+  },
+  "settings": [
+    {
+      "type": "choice",
+      "file": "bell",
+      "key": "size",
+      "default": "default",
+      "label": "Size",
+      "choices": [
+        [
+          "compact",
+          "Compact"
+        ],
+        [
+          "default",
+          "Default"
+        ],
+        [
+          "large",
+          "Large"
+        ],
+        [
+          "xlarge",
+          "Extra large"
+        ]
+      ]
+    }
+  ],
+  "links": []
+}
